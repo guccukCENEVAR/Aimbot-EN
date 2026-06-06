@@ -147,8 +147,25 @@ public class AimbotPlugin : BasePlugin
             if (showDebug) player.PrintToChat($" \x04[D] Target: {target.PlayerName}");
 
             // Reset Recoil + Spread (AimPunch features removed in latest CS2 updates)
-            playerPawn.ShotsFired = 0;
+            var aimPunchServices = playerPawn.AimPunchServices;
+            if (aimPunchServices != null)
+            {
+                aimPunchServices.PredictableBaseAngle.X = 0;
+                aimPunchServices.PredictableBaseAngle.Y = 0;
+                aimPunchServices.PredictableBaseAngle.Z = 0;
 
+                aimPunchServices.PredictableBaseAngleVel.X = 0;
+                aimPunchServices.PredictableBaseAngleVel.Y = 0;
+                aimPunchServices.PredictableBaseAngleVel.Z = 0;
+
+                aimPunchServices.PredictableBaseTick = -1;
+                aimPunchServices.PredictableBaseTickInterpAmount = 0;
+
+                aimPunchServices.UnpredictableBaseAngle.X = 0;
+                aimPunchServices.UnpredictableBaseAngle.Y = 0;
+                aimPunchServices.UnpredictableBaseAngle.Z = 0;
+                aimPunchServices.UnpredictableBaseTick = -1;
+            }
             // Reset weapon spread (accuracy penalty)
             var weapon = playerPawn.WeaponServices?.ActiveWeapon?.Value;
             if (weapon != null)
